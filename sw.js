@@ -1,5 +1,5 @@
 /* קבצי האפליקציה: רשת קודם, מטמון כגיבוי. מוחק רק מטמונים של עצמו (צייד הדירות יושב באותו דומיין). */
-const PRE = "board-", VERSION = PRE + "20261230192938";
+const PRE = "board-", VERSION = PRE + "20261230194818";
 const SHELL = ["./", "app.js", "app.css", "font.css", "manifest.webmanifest", "vendor/supabase.js", "fonts/hebrew.woff2", "fonts/latin.woff2", "icons/192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PRE) && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
